@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "artifact": "ant1-plus-original.ipk",
+  "bytes": 1201058,
+  "sha256": "99bf3144bb572297e64c8399b407afa13af9fc499ecf9a03dd2d2d357c9b4486",
+  "control": {
+    "Package": "tv.antenna.svod",
+    "Version": "3.0.5",
+    "Section": "misc",
+    "Architecture": "all"
+  },
+  "apps": [
+    {
+      "id": "tv.antenna.svod",
+      "title": "ANT1+",
+      "version": "3.0.5",
+      "type": "web",
+      "main": "index.html",
+      "vendor": "Antenna",
+      "resolution": "1920x1080"
+    }
+  ],
+  "regularFiles": 14,
+  "ncgMarkedFiles": 2,
+  "outerElfFiles": 0,
+  "codeExecuted": false,
+  "decryptionPerformed": false,
+  "app": "ANT1+",
+  "checkpoint": "authorized-bootstrap-connection-timeout",
+  "catalog": {
+    "id": "tv.antenna.svod",
+    "name": "ANT1+",
+    "source": "retained catalog-ant1.json; no new request"
+  },
+  "selectedMembers": [
+    {
+      "member": "usr/palm/applications/tv.antenna.svod/appinfo.json",
+      "bytes": 616,
+      "sha256": "7a5338125e386bce0ebf80f9d4500910b4498127bf9655425d3ca51f94713d54",
+      "format": "JSON",
+      "opaqueProtectedBytesCopied": false
+    },
+    {
+      "member": "usr/palm/applications/tv.antenna.svod/webOSTVjs-1.2.4/webOSTV.js",
+      "bytes": 97191,
+      "sha256": "4b077ef234394893b424b0f1eb538287e99af06b626bf58f441279b95c499ecd",
+      "format": "NCG",
+      "opaqueProtectedBytesCopied": true
+    },
+    {
+      "member": "usr/palm/applications/tv.antenna.svod/index.html",
+      "bytes": 3912,
+      "sha256": "f4fa49050a3fd6f17165b4d8f1beb35daec9d66c452443233da04f90965dd618",
+      "format": "NCG",
+      "opaqueProtectedBytesCopied": true
+    },
+    {
+      "member": "usr/palm/packages/tv.antenna.svod/packageinfo.json",
+      "bytes": 66,
+      "sha256": "adc60d6af6e9f59860b25910107aa27f4b66097034d29d6fa6306308ee120f1c",
+      "format": "JSON",
+      "opaqueProtectedBytesCopied": false
+    }
+  ],
+  "rea": {
+    "desktopMetadataParent": "ev_820d8865f63b679e930655e16f3ce38d21b797a9e067be47cf282caeb078cc27",
+    "desktopMetadataSummary": "ev_c39c26a5be581fdc7ef8ef859c597d6674b18ff176438b086336d0170cdf47f5",
+    "desktopScope": "Selected directory paths/metadata only; this detector probed zero file-content bytes and did not interpret the protected HTML/JS.",
+    "boundedInspectorRuntime": "ev_c01ff913111ba3abc5315eee83ff95c2f0fa0d2b64f05ef16e786b817c814c70",
+    "inspectorExitCode": 0,
+    "ownedCleanup": "verified",
+    "inventoryScope": "Complete bounded ar/tar regular-file inventory and exact selected-member hashes; no code execution or decryption."
+  },
+  "native": {
+    "elfFiles": 0,
+    "ghidraAttempted": false,
+    "reason": "No native executable identified in the complete small package; the main is an NCG-protected web entry, so native cold import is not the appropriate next step."
+  },
+  "frontend": {
+    "declaredType": "web",
+    "entry": "index.html",
+    "entryProtected": true,
+    "remoteWelcomeUrlConfirmed": false,
+    "sdkPathMarker": "webOSTVjs-1.2.4/webOSTV.js",
+    "sdkCodeAnalyzed": false,
+    "inference": "Small protected HTML plus SDK and local imagery may be a remote bootstrap, but the original redirect and actual app architecture remain unknown until normal application-file access."
+  },
+  "preparation": {
+    "fixedReaderPrivatePath": "build/research/runtime-read",
+    "nodeOfflineTests": 8,
+    "pythonOfflineTests": 9,
+    "deviceCallsMade": true,
+    "protectedBootstrapReadPerformed": false,
+    "deviceCallScope": "One authorized SSH connection attempt; no application-service request confirmed."
+  },
+  "limits": [
+    "NCG marker describes application-code packaging here, not a finding about the service video DRM.",
+    "No HTML redirect, welcome/login, playback, codec, DRM or quality claim.",
+    "Opaque protected bytes were copied and hashed privately without key recovery or decryption.",
+    "The first authorized connection attempt timed out. No remote write, process PID, application-service request or plaintext result was confirmed.",
+    "Device termination/cleanup remain unconfirmed; the planned local scratch pathname alone does not establish a remote directory existed.",
+    "No retry, reconnection, remote kill/cleanup, region change or app launch was performed during this review.",
+    "Original resources and private reader/attempt files are excluded from publication."
+  ],
+  "nextAction": "Preserve and review the failed attempt and TV connectivity before any further authorized device operation. Do not retry/reconnect or issue remote kill/cleanup from unverified state. Once a later normal read succeeds, inspect the actual original redirect and bridge before runtime/account work.",
+  "createdAtUtc": "2026-12-02T23:07:47.440601+00:00",
+  "inventoryOperationScope": "Original offline ar/tar inventory facts remain unchanged; later host connection attempt is recorded separately.",
+  "deviceAttempt": {
+    "evidenceId": "ev_b455d3e0a85f69aea8e47da65beb72370ef4d6c4edfd8ef8544f586a613afb85",
+    "attemptRecordSha256": "4ebec834e9121bf5d74d0f461b8fc0bfba3d143281367be963012c26588b087c",
+    "ok": false,
+    "error": "TRANSPORT_OR_PROBE_FAILURE",
+    "errorType": "TimeoutError",
+    "reportedElapsedSeconds": 5.77,
+    "reportedPhase": "TV connection",
+    "remoteWritesConfirmed": false,
+    "remoteLaunchConfirmed": false,
+    "remotePidRecorded": false,
+    "remoteExitCodeRecorded": false,
+    "bootstrapObtained": false,
+    "terminationConfirmed": false,
+    "cleanupConfirmed": false,
+    "phaseRecordingLimit": "No last-successful-phase marker; before-write failure is consistent with connection timing/source order, not independently proved by the result record.",
+    "plannedScratchPathIsCreationEvidence": false,
+    "retryOrReconnectPerformedDuringReview": false
+  },
+  "updatedAtUtc": "2026-12-02T23:12:18.662671+00:00"
+}
