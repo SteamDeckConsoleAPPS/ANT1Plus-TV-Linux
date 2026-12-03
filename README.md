@@ -28,3 +28,14 @@ The inspector bounds archive expansion, inventories regular files and reads sele
 The failed attempt is retained for review. TV connectivity and the existing result must be checked before any further authorized device operation. The fixed reader remains private; no retry or unverified remote cleanup is implied. Its preparation tests use mocks and do not establish device-read success. The original redirect and platform bridge can be analyzed after an actual bootstrap is obtained.
 
 Our tools and documentation use the [MIT license](LICENSE). ANT1+ and its service belong to their owners. This independent project is unaffiliated with Antenna. No original package, proprietary code, account/device credentials or DRM material is included.
+
+<!-- screenshots:start -->
+
+## Screenshots
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/ant1-original-welcome.png" alt="Original ANT1+ welcome screen." width="480" /><br />Original ANT1+ welcome screen.</td><td width="50%"><img src="docs/screenshots/ant1-original-guest-catalog.png" alt="Original ANT1+ guest catalog; locked content remains marked." width="480" /><br />Original ANT1+ guest catalog; locked content remains marked.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+
