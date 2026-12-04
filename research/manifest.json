@@ -23,10 +23,9 @@
   "regularFiles": 14,
   "ncgMarkedFiles": 2,
   "outerElfFiles": 0,
-  "codeExecuted": false,
-  "decryptionPerformed": false,
+  "decryptionPerformed": true,
   "app": "ANT1+",
-  "checkpoint": "authorized-bootstrap-connection-timeout",
+  "checkpoint": "standalone-linux-host-account-linking-and-1080p-playback",
   "catalog": {
     "id": "tv.antenna.svod",
     "name": "ANT1+",
@@ -80,29 +79,29 @@
     "declaredType": "web",
     "entry": "index.html",
     "entryProtected": true,
-    "remoteWelcomeUrlConfirmed": false,
+    "remoteWelcomeUrlConfirmed": true,
     "sdkPathMarker": "webOSTVjs-1.2.4/webOSTV.js",
-    "sdkCodeAnalyzed": false,
-    "inference": "Small protected HTML plus SDK and local imagery may be a remote bootstrap, but the original redirect and actual app architecture remain unknown until normal application-file access."
+    "sdkCodeAnalyzed": true,
+    "inference": "Original read bootstrap establishes the official remote entry; source-exact SDK callback handling now enables the unchanged original Welcome on Linux.",
+    "remoteWelcomeUrl": "https://prod.antennaplus.gr/lg/"
   },
   "preparation": {
     "fixedReaderPrivatePath": "build/research/runtime-read",
     "nodeOfflineTests": 8,
     "pythonOfflineTests": 9,
     "deviceCallsMade": true,
-    "protectedBootstrapReadPerformed": false,
-    "deviceCallScope": "One authorized SSH connection attempt; no application-service request confirmed."
+    "protectedBootstrapReadPerformed": true,
+    "deviceCallScope": "Historical first connection timeout retained; later root-authorized fixed application bootstrap read succeeded with owned workspace termination/removal confirmed."
   },
   "limits": [
-    "NCG marker describes application-code packaging here, not a finding about the service video DRM.",
-    "No HTML redirect, welcome/login, playback, codec, DRM or quality claim.",
-    "Opaque protected bytes were copied and hashed privately without key recovery or decryption.",
-    "The first authorized connection attempt timed out. No remote write, process PID, application-service request or plaintext result was confirmed.",
-    "Device termination/cleanup remain unconfirmed; the planned local scratch pathname alone does not establish a remote directory existed.",
-    "No retry, reconnection, remote kill/cleanup, region change or app launch was performed during this review.",
-    "Original resources and private reader/attempt files are excluded from publication."
+    "NCG marker describes application-code packaging here, not a finding about video DRM.",
+    "A later normal authorized bootstrap read succeeded; historical first timeout and its unconfirmed remote phase remain a separate preserved record.",
+    "Earlier bounded runtime trials proved Welcome, linking-screen initialization and Guest catalog only; their own evidence does not establish account completion or playback. See standaloneHost for the subsequent separate trial.",
+    "Original frontend unchanged; typed Linux bridge reports unavailable webOS SDK and unsupported device identity, not television certification.",
+    "Original resources, private reader, browser profile and raw diagnostics are excluded from publication.",
+    "New standalone trial: user confirmed normal account completion and one video with sound; 1920x1080 decoded video observed. Encryption mode, full catalog, long sessions, controller and Steam Deck remain unverified."
   ],
-  "nextAction": "Preserve and review the failed attempt and TV connectivity before any further authorized device operation. Do not retry/reconnect or issue remote kill/cleanup from unverified state. Once a later normal read succeeds, inspect the actual original redirect and bridge before runtime/account work.",
+  "nextAction": "Confirm session reuse after an approved restart, keyboard/controller input, live/VOD transitions and physical Steam Deck operation.",
   "createdAtUtc": "2026-12-02T23:07:47.440601+00:00",
   "inventoryOperationScope": "Original offline ar/tar inventory facts remain unchanged; later host connection attempt is recorded separately.",
   "deviceAttempt": {
@@ -124,5 +123,198 @@
     "plannedScratchPathIsCreationEvidence": false,
     "retryOrReconnectPerformedDuringReview": false
   },
-  "updatedAtUtc": "2026-12-02T23:12:18.662671+00:00"
+  "updatedAtUtc": "2026-12-04T10:15:37.775209+00:00",
+  "inventoryCodeExecuted": false,
+  "applicationCodeReadPerformed": true,
+  "decryptionScope": "Normal authorized native TV application-file read, opaque native licensing handles; no key export or media-license operation.",
+  "bootstrapRead": {
+    "evidenceId": "ev_c613b80de387f7a09d93b634a8f2820d4ba24e1f7fc54acd0a48b3c8e6c21943",
+    "ok": true,
+    "plaintextBytes": 2888,
+    "plaintextSha256": "912b6c60281327fce611e78a874caa4d68d42ce33ccd0aa44c73db90dffe100c",
+    "terminationConfirmed": true,
+    "cleanupConfirmed": true,
+    "keyMaterialExported": false,
+    "uiLaunchPerformed": false,
+    "lastSuccessfulPhase": "OWNED_WORKSPACE_REMOVED"
+  },
+  "focusedJavaScript": {
+    "parentEvidenceId": "ev_5393d8ef6a3669bba890b4f06fbbe4dab1de107d94b27f40547e798e14749ab3",
+    "summaryEvidenceId": "ev_150033172bc9fcb502f12756ce5fa309e21e5311c6247a16cb8ef047cf48d2f3",
+    "sources": [
+      {
+        "path": "assets/libs/webos/webOSTV.js",
+        "bytes": 96167,
+        "sha256": "a4319901a74e75e1f6b77fe26bb9ba5aa9c118d2bf135af6265fb300b762e09a",
+        "origins": []
+      },
+      {
+        "path": "config.js",
+        "bytes": 151,
+        "sha256": "19c5c9fe31bc325feac2f4f44dde2c3b2a7d2c5ec18c4138eb55b1a319186e30",
+        "origins": []
+      },
+      {
+        "path": "app/app.min.js",
+        "bytes": 8705,
+        "sha256": "dc95e3d2d5c630b82b615add32177b07a4138e52877fdbeb2f0e994975b12d81",
+        "origins": []
+      },
+      {
+        "path": "app/service.min.js",
+        "bytes": 140114,
+        "sha256": "a66e72453f42119fc94b5ba80cc7fa1d5b96930ca3536a351675aa11b309cf72",
+        "origins": [
+          "antenna-ott.brightcove.services",
+          "prod.antennaplus.gr",
+          "tizen.org",
+          "welcome.antennaplus.gr"
+        ]
+      }
+    ],
+    "scope": "app/app.min.js, app/service.min.js, assets/libs/webos/webOSTV.js; inert selected-source analysis only",
+    "coverage": "Partial semantic graph; per-source node/unknown retention ceilings reached; unrelated vendor/player code not exhaustively examined."
+  },
+  "initializationFix": {
+    "originalBehavior": "getOSVersion forwards a native failure object; getModelYear calls split on truthy non-Unknown values",
+    "sourceGuard": "Unknown string is explicitly handled as unavailable and yields no model year",
+    "metadata": {
+      "sdkVersion": "Unknown",
+      "model": "actual Linux architecture string",
+      "firmware": "actual Linux kernel release",
+      "UHD": false,
+      "nativeServiceAvailable": false
+    },
+    "deviceIdentityCopiedOrFabricated": false,
+    "originalFrontendModified": false,
+    "ownedAdapter": "src/platform-bridge.cjs",
+    "privateOriginalConsumerTestPassed": true
+  },
+  "linuxRuntime": {
+    "runtimeEvidenceId": "ev_fc2ea00b989ec0179daeeedb1bbe3c8695348a3bafff2eadb1a5d82c1acb2c1c",
+    "baselineEvidenceId": "ev_13631a141662008f80f61af4f89db342ca2ee6a8bb3b24acc9e3fcf1dac7fe29",
+    "result": "original-greek-welcome-rendered",
+    "electron": "44.8.0",
+    "chrome": "152.0.7977.167",
+    "sandbox": true,
+    "nodeIntegration": false,
+    "contextIsolation": true,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "capturedAt10And20SecondsIdentical": true,
+    "typeErrorDiagnostics": 0,
+    "accountActionsPerformed": false,
+    "playbackAttempted": false,
+    "mediaBlocked": true,
+    "audioMuted": true,
+    "nativeDeviceIdUnsupported": true,
+    "exitCode": 0,
+    "ownedProcessGroupCleanup": "verified",
+    "cleanupLimitation": "One additional sampled process could not be independently inspected due to /proc EACCES; retained REA evidence records it.",
+    "remainingResourceErrors": 5,
+    "analyticsScriptBlocked": true,
+    "steamDeckDeviceTested": false,
+    "screenshot": {
+      "path": "docs/screenshots/ant1-original-welcome.png",
+      "bytes": 1131509,
+      "sha256": "bdf8f9fcaa58b6c99bd749ee9aa7cb7b3a00d1321741cfaa0e4add440c8b59d6"
+    },
+    "scope": "Original Welcome only; no sign-in page selection, guest navigation, account submission or player validation. Separate bounded private research host."
+  },
+  "ownedValidation": {
+    "syntaxChecks": "pass",
+    "publicNodeTests": 4,
+    "pythonPackageTests": 3,
+    "privateNodeTestsIncludingOriginalCallbackConsumer": 5,
+    "guiTrialsInThisStep": 1,
+    "originalSourcePublished": false
+  },
+  "navigation": {
+    "login": {
+      "evidenceId": "ev_cdd0d6d9c068665c3c0dd4f356e918331f1df5b01243d70e097677aab32b3def",
+      "route": "#!/login",
+      "result": "original-QR-device-code-linking-screen-rendered",
+      "originalDeviceCodeInitialization": true,
+      "accountApprovalPerformed": false,
+      "credentialsSubmitted": false,
+      "pairingPerformed": false,
+      "consentAccepted": false,
+      "mediaSelected": false,
+      "screenshotPublished": false,
+      "screenshotExclusionReason": "Contains actual pairing QR/code; kept private",
+      "exitCode": 0,
+      "ownedCleanup": "verified"
+    },
+    "guestInputLesson": {
+      "evidenceId": "ev_f3c281cd4fb7538c4f1fda20f559e24c3e693d9fd65cf064d2c24463f92513bd",
+      "intendedAction": "Guest",
+      "observedRoute": "#!/login",
+      "countedAsGuestSuccess": false,
+      "cause": "Synthetic DOM click omitted pointer hover; original CAPH selection remained on Login",
+      "frontendModified": false,
+      "accountApprovalPerformed": false,
+      "pairingScreenshotPrivate": true
+    },
+    "guest": {
+      "evidenceId": "ev_066dfd1527286f52d1315cfde9e66ef11f962730e8b14692a427c544e66d461c",
+      "route": "#!/browse/home",
+      "result": "original-anonymous-guest-catalog-rendered",
+      "input": "normal pointer move/down/up at visible Guest control center",
+      "routeSamplesSeconds": [
+        8,
+        12,
+        18
+      ],
+      "routeSamplesAgree": true,
+      "successfulBrightcoveApiCompletions": 52,
+      "catalogDataFabricated": false,
+      "frontendModified": false,
+      "typeErrorDiagnostics": 0,
+      "accountApprovalPerformed": false,
+      "credentialsSubmitted": false,
+      "consentAccepted": false,
+      "mediaSelected": false,
+      "mediaBlocked": true,
+      "audioMuted": true,
+      "remainingResourceErrors": 6,
+      "exitCode": 0,
+      "ownedCleanup": "verified",
+      "screenshot": {
+        "path": "docs/screenshots/ant1-original-guest-catalog.png",
+        "bytes": 1013298,
+        "sha256": "844541ae165c43ab4c712dc7880afcecfc98592162dc0dbee01df973ce5a58d9"
+      }
+    },
+    "trialsThisStep": 3,
+    "physicalControllerTested": false,
+    "steamDeckDeviceTested": false,
+    "accountCompletionVerified": false,
+    "playbackVerified": false
+  },
+  "standaloneHost": {
+    "source": "src/host/main.cjs",
+    "nativeComponentStatus": "PLAYBACK_READY",
+    "originalFrontendModified": false,
+    "userConfirmedAccountCompletion": true,
+    "userConfirmedPictureAndSound": true,
+    "observedVideoDimensions": [
+      1920,
+      1080
+    ],
+    "observedReadyState": 4,
+    "observedCurrentMediaError": null,
+    "frameTotalAdvanced": true,
+    "contentTitleRecorded": false,
+    "encryptedPlaybackModeVerified": false,
+    "allCatalogVerified": false,
+    "steamDeckDeviceTested": false,
+    "controllerTested": false,
+    "persistentSessionImplemented": true,
+    "persistentSessionAfterRestartVerified": false,
+    "nodeTestsPassed": 27,
+    "resourceCheck": "passed",
+    "appImagePublished": false
+  }
 }

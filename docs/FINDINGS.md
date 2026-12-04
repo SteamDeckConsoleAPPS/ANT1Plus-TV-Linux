@@ -1,35 +1,44 @@
 # Findings, limits and next action
 
-The exact retained IPK is1,201,058bytes, SHA256`99bf3144bb572297e64c8399b407afa13af9fc499ecf9a03dd2d2d357c9b4486`. Its control and application metadata agree on version3.0.5 and app ID`tv.antenna.svod`. The retained catalog independently identifies the same application ID.
+## Exact retained package
 
-## Application layers
+The original ANT1+ package is 1,201,058 bytes, SHA256 `99bf3144bb572297e64c8399b407afa13af9fc499ecf9a03dd2d2d357c9b4486`. Application/control metadata agree on version **3.0.5**, ID `tv.antenna.svod`, type `web`, entry `index.html` and resolution 1920×1080. The bounded inventory contains 14 regular files and no native ELF executable.
 
-The application declares `type:web`, `main:index.html` and resolution1920×1080. A complete bounded ar/tar inventory found14 regular files and no native ELF. The entry and `webOSTVjs-1.2.4/webOSTV.js` carry NCG headers. Other retained files are metadata and imagery.
+Two files have NCG application-code headers: the 3,912-byte entry and named webOS SDK script. This packaging is a separate layer from the service's video DRM. Original protected files and private reader implementation are excluded from Git.
 
-The protected entry is3,912bytes, SHA256`f4fa49050a3fd6f17165b4d8f1beb35daec9d66c452443233da04f90965dd618`. The named SDK file is97,191bytes, SHA256`4b077ef234394893b424b0f1eb538287e99af06b626bf58f441279b95c499ecd`. These are opaque original bytes, copied and hashed privately without decryption. A filename does not establish a library's actual implementation or version.
+## Bootstrap acquisition and official frontend
 
-A small HTML entry plus SDK and images suggests a possible remote bootstrap. Its original redirect, script list, bridge calls and welcome architecture remain unknown. No frontend URL was guessed. Native Ghidra import is not the appropriate next step for these protected web files.
+The first authorized connection attempt timed out after approximately 5.77 seconds. It returned no process PID or plaintext result; its exact last phase and remote cleanup were unconfirmed. That historical record was preserved, without acting on an unverified PID or assuming remote leftovers.
 
-## Evidence coverage
+A later, separately authorized normal application-file read succeeded. It recovered a **2,888-byte original bootstrap**, SHA256 `912b6c60281327fce611e78a874caa4d68d42ce33ccd0aa44c73db90dffe100c`, and confirmed termination and owned workspace removal. It exported no key and did not launch the TV UI. REA evidence: `ev_c613b80de387f7a09d93b634a8f2820d4ba24e1f7fc54acd0a48b3c8e6c21943`.
 
-REA process evidence `ev_c01ff913111ba3abc5315eee83ff95c2f0fa0d2b64f05ef16e786b817c814c70` records the owned bounded offline inspector, exact package hash and counts. It exited0 with verified owned-process cleanup. That is inspector execution, not execution of ANT1+.
+The original bootstrap established `https://prod.antennaplus.gr/lg/`; no frontend URL was guessed. The official HTML and three selected app/service/SDK scripts were inspected as inert code. REA parent evidence `ev_5393d8ef6a3669bba890b4f06fbbe4dab1de107d94b27f40547e798e14749ab3` retains the source identity and graph limitations. This is focused, partial coverage; unrelated vendor/player code was not exhaustively reversed. No native Ghidra import was appropriate for these web sources.
 
-REA selected-directory metadata evidence `ev_820d8865f63b679e930655e16f3ce38d21b797a9e067be47cf282caeb078cc27` covers paths and filesystem metadata. Its detector probed zero file-content bytes; it does not recover the protected frontend. The complete ar/tar inventory and selected-member hashes come from the separate bounded parser, not that directory detector.
+## Initialization failure and actual fix
 
-## Fixed-reader preparation and attempted connection
+The original `webosService.getOSVersion` callback forwards a native request failure object unchanged. `getModelYear` then treats that value as a string and calls `split('.')`, causing startup to stop. Its original implementation explicitly accepts **`'Unknown'`** as an unavailable SDK version.
 
-A private reader was prepared for exactly this app/version/index hash and the previously reviewed six-method native adapter. Its host verifies the input, adapter, firmware-provider identity and reviewed driver/bus source before access. It plans one normal application-file license exchange, retains opaque native handles, bounds output to64KiB, discards device stdout/stderr and exports no key material. No app/UI/account/media operation or region/device-identity override is included.
+Our owned asynchronous bridge handles only selected metadata calls:
 
-Preparation tests: eight mocked JavaScript cases and nine Python helper cases pass, covering identity mismatch before access, forbidden options, response limits/timeouts, opaque-handle closure, fixed errors, reviewed-source pins and termination-marker cleanup guards. The host driver was subsequently invoked once for the authorized device attempt described below; the preparation tests remain offline tests.
+| Original request | Linux behavior |
+| --- | --- |
+| `getSystemInfo`, selected model/firmware/SDK keys | Real Linux model/release, SDK string `Unknown`, UHD capability false, `nativeServiceAvailable:false` |
+| Native device-ID request | Explicit unsupported failure; no LG ID is created or copied |
+| Browser network status | Browser online indicator, explicitly not independent WAN verification or a native LG service |
+| Other native routes | Asynchronous unsupported failure |
 
-## First attempt: connection timeout
+A private offline test executes the exact original service factory and confirms its `Unknown` branch returns no model year. Four public tests cover asynchronous typed metadata, unsupported identity/routes and cancellation. The original source itself is not distributed in those public tests.
 
-REA evidence `ev_b455d3e0a85f69aea8e47da65beb72370ef4d6c4edfd8ef8544f586a613afb85` records the first authorized host attempt. The saved result is `ok:false`, `TRANSPORT_OR_PROBE_FAILURE`, `TimeoutError`. It contains no remote exit status, process PID or plaintext-bootstrap result. The connection attempt was reported to time out at approximately 5.77 seconds.
+## Actual Linux Welcome
 
-Source order is explicit: local identity guards and an exclusive local attempt record come first; `connect()` must return successfully before `open_sftp()`, remote directory creation, file upload or launcher execution. The connection helper sets a 5-second connection/banner deadline, consistent with the observed failure timing. If the reported exception arose from that call, device writes could not have begun.
+The baseline sandboxed Electron 44.8.0 trial stopped at the original splash with the type error above: REA `ev_13631a141662008f80f61af4f89db342ca2ee6a8bb3b24acc9e3fcf1dac7fe29`.
 
-The saved attempt lacks a last-successful-phase marker, so it cannot independently establish exactly how far the transport progressed. Its planned remote workspace string is written locally before connection; it is not evidence that a remote directory exists. No remote write or launch was confirmed. Device termination and cleanup flags remain false because neither was confirmed. Those flags do not themselves prove leftover files or a running process.
+One subsequent bounded trial, using the typed Linux bridge, reached the original Greek Welcome with **Σύνδεση** and **Συνέχεια σαν Guest**. The official frontend was unchanged. No TypeError diagnostics remained in that run. The screenshot is a real 1280×720 capture, 1,131,509 bytes, SHA256 `bdf8f9fcaa58b6c99bd749ee9aa7cb7b3a00d1321741cfaa0e4add440c8b59d6`.
 
-No retry, reconnection, remote PID kill or cleanup command was issued during this review. The private failed-attempt record and reader remain unchanged. Preserve that record and coordinate connectivity before any further authorized device operation; do not act on an unverified PID or assume that cleanup succeeded.
+REA evidence `ev_fc2ea00b989ec0179daeeedb1bbe3c8695348a3bafff2eadb1a5d82c1acb2c1c` recorded exit 0 and verified owned-process-group cleanup. One other sampled process could not be independently inspected because `/proc` access was denied; that limitation remains in the retained evidence. Captures at 10 and 20 seconds matched. Media was blocked and muted; no button was selected or account submitted. A blocked analytics script and some resource errors remain recorded; the screenshot does not establish that every request or function succeeds.
 
-Once an actual normal bootstrap read succeeds, inspect the original entry as inert HTML/JavaScript. Establish its real remote route, platform bridge, navigation and renderer first. Account, media/CDM, codecs and quality remain separate validations. No welcome, login or playback result is claimed.
+## Subsequent standalone playback checkpoint
+
+The earlier trials above established view-only navigation. On 4 December 2026 a standalone host loaded the unchanged frontend with native playback components ready, enabled audio/media and persistent private application storage. The user completed normal account linking and confirmed picture and sound. Scalar observations recorded 1920×1080 video, ready state 4, no current HTML media error and advancing frame totals. See [the player checkpoint](PLAYER-CHECKPOINT-2026-12-04.md) for exact new public-source identities and the separate static/runtime boundaries.
+
+The chosen title and encrypted/clear status were not retained. Full-catalog support, DRM profiles, long viewing sessions, session reuse after restart, live/VOD transitions, controller operation and physical Steam Deck remain unverified. No AppImage or stable release is claimed. Original scripts, browser profiles, device metadata and raw diagnostics remain private.

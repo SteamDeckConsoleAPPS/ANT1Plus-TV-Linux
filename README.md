@@ -1,41 +1,58 @@
-# ANT1+ TV for Linux — interoperability research
+# ANT1+ TV for Linux
 
-A bounded investigation of the original LG/webOS ANT1+ television application for a future Linux and Steam Deck host. This checkpoint contains offline inspection tools and evidence; it does not yet include a working television UI or player.
+The original, dynamically served ANT1+ television interface in an independent Linux host.
 
-[Ελληνικά](README.el.md) · [Findings and next step](docs/FINDINGS.md) · [Artifact manifest](research/manifest.json)
+**Verified on Linux:** normal QR account linking and user-selected video playback with picture and sound. The running HTML video reported **1920×1080**, ready state 4 and advancing decoded frames. This is a working development checkpoint, not a finished Steam Deck release.
 
-## Current checkpoint
+[Ελληνικά](README.el.md) · [Player investigation](docs/PLAYER-CHECKPOINT-2026-12-04.md) · [Earlier package findings](docs/FINDINGS.md) · [Navigation evidence](docs/NAVIGATION.md)
 
-The first authorized attempt to read the application bootstrap stopped with a **TV connection timeout** after approximately 5.77 seconds. No plaintext bootstrap or remote process PID was obtained. Device termination and cleanup were not confirmed; the local planned scratch pathname does not prove a remote directory was created.
+## Features
 
-The reader connects before it creates or uploads anything on the TV. The reported timing is consistent with that connection deadline, but its saved result does not contain a last-successful-phase marker. No retry, reconnection or remote cleanup/kill was performed during review.
+- Original ANT1+ TV frontend loaded dynamically from the provider, without replacing its screens or catalog.
+- Normal QR/device-code sign-in and persistent private application storage.
+- Real native playback-component preparation before opening the frontend.
+- Enabled audio and video; provider-selected HTTPS media destinations are handled without individual-title CDN exceptions.
+- Resizable 1920×1080 logical interface, proportional scaling and F11 fullscreen.
+- Sandboxed renderer, context isolation, no Node integration in remote content, and normal TLS verification.
+- Bounded scalar diagnostics without account data, pairing codes, media URLs or DRM payloads.
 
-## Confirmed artifact
+## Current validation
 
-The retained package is **ANT1+ 3.0.5**, app ID `tv.antenna.svod`, declared as a 1920×1080 web application with `index.html` entry. Its 14 regular files include two NCG-marked application-code files: the entry and the named webOS SDK script. No ELF executable was identified in the package.
+On 4 December 2026, the user completed the ordinary account-linking flow and confirmed picture and sound. Runtime observations recorded 1920×1080 video with no current HTML media error and advancing frame totals. The title and whether that item used encrypted playback were not recorded. This does not establish support for every title, live/VOD transition, DRM profile or resolution.
 
-The original HTML is still opaque. No remote welcome URL, login flow, playback, DRM behavior, image quality or Steam Deck compatibility is claimed. NCG application-code packaging is distinct from a service's video DRM.
+The owned source passes **27 Node tests** and the resource check. Physical Steam Deck use, controller input, long viewing sessions, resume after restart and the complete catalog remain unverified. No AppImage is published for this checkpoint.
 
-## Offline checks
+## Run from source
+
+Use an installed Linux x86_64 **Electron for Content Security 44.10.1+wvcus** distribution with a correctly configured Chromium sandbox. The launcher checks the pinned executable and FFmpeg hashes.
+
+```sh
+npm run check
+npm test
+ANT1_ELECTRON_PATH=/absolute/path/to/electron npm start
+```
+
+Add `-- --fullscreen` to `npm start` for fullscreen startup. F11 toggles fullscreen during use. Steam Gaming Mode environment detection also requests fullscreen.
+
+The launcher permits one genuine process restart if native component registration requests it. It rejects arbitrary browser flags and does not install a system sandbox helper. Sessions and diagnostics remain under the private `ant1plus-tv-linux` configuration directory; each launch reuses the same application profile. Do not copy a browser profile or television provisioning into the project.
+
+## Research screenshots
+
+These earlier captures show the original Welcome and anonymous Guest catalog. They document the frontend and are not screenshots of the newly confirmed playback session.
+
+| Welcome | Guest catalog |
+| --- | --- |
+| ![Original ANT1+ Welcome](docs/screenshots/ant1-original-welcome.png) | ![Original ANT1+ Guest catalog](docs/screenshots/ant1-original-guest-catalog.png) |
+
+## Package inspection
 
 ```sh
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/inspect_ipk.py /path/to/your-original.ipk --output build/research
 ```
 
-The inspector bounds archive expansion, inventories regular files and reads selected metadata without executing the app, decrypting members or contacting a TV. Original resources and the prepared device reader remain private under ignored research paths.
+The original bootstrap established the official frontend entry. Source inspection identified the client's normal local UUID fallback when the native LG identity service is unavailable, and its Brightcove HTML video path. No television identity or DRM capability is fabricated. See the findings for source hashes, REA evidence and partial-analysis limits.
 
-The failed attempt is retained for review. TV connectivity and the existing result must be checked before any further authorized device operation. The fixed reader remains private; no retry or unverified remote cleanup is implied. Its preparation tests use mocks and do not establish device-read success. The original redirect and platform bridge can be analyzed after an actual bootstrap is obtained.
+## Credits and material boundaries
 
-Our tools and documentation use the [MIT license](LICENSE). ANT1+ and its service belong to their owners. This independent project is unaffiliated with Antenna. No original package, proprietary code, account/device credentials or DRM material is included.
-
-<!-- screenshots:start -->
-
-## Screenshots
-
-<table>
-<tr><td width="50%"><img src="docs/screenshots/ant1-original-welcome.png" alt="Original ANT1+ welcome screen." width="480" /><br />Original ANT1+ welcome screen.</td><td width="50%"><img src="docs/screenshots/ant1-original-guest-catalog.png" alt="Original ANT1+ guest catalog; locked content remains marked." width="480" /><br />Original ANT1+ guest catalog; locked content remains marked.</td></tr>
-</table>
-
-<!-- screenshots:end -->
-
+Owned host, adapter, tools and documentation: [MIT](LICENSE). Playback runtime: [Electron for Content Security](https://github.com/castlabs/electron-releases). ANT1+, its interface and service belong to their owners. This independent project is unaffiliated with Antenna. Original packages/scripts, account state, television provisioning and DRM material are not distributed. A valid account and access rights remain necessary for subscription content.
