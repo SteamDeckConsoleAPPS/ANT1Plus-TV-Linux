@@ -79,15 +79,15 @@ for filename,key in [('electron','executableSha256'),('libffmpeg.so','ffmpegSha2
 # while an ELECTRON_RUN_AS_NODE headless check can still misleadingly pass.
 PY
 cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"
-cp "$ROOT/packaging/ant1plus-tv-linux.desktop" "$APPDIR/ant1plus-tv-linux.desktop"
+cp "$ROOT/packaging/ant1plus-tv-linux.desktop" "$APPDIR/org.steamdeckconsoleapps.ANT1PlusTVLinux.desktop"
 cp "$ROOT/packaging/ant1plus-tv-linux.svg" "$APPDIR/ant1plus-tv-linux.svg"
 cp "$ROOT/packaging/ant1plus-tv-linux.png" "$APPDIR/ant1plus-tv-linux.png"
 ln -s ant1plus-tv-linux.png "$APPDIR/.DirIcon"
 ln -s AppRun "$APPDIR/ant1plus-tv-linux"
 chmod 755 "$APPDIR/AppRun"
 mkdir -p "$APPDIR/usr/share/metainfo" "$APPDIR/usr/share/applications"
-cp "$ROOT/packaging/ant1plus-tv-linux.appdata.xml" "$APPDIR/usr/share/metainfo/ant1plus-tv-linux.appdata.xml"
-cp "$ROOT/packaging/ant1plus-tv-linux.desktop" "$APPDIR/usr/share/applications/"
+cp "$ROOT/packaging/ant1plus-tv-linux.appdata.xml" "$APPDIR/usr/share/metainfo/org.steamdeckconsoleapps.ANT1PlusTVLinux.metainfo.xml"
+cp "$ROOT/packaging/ant1plus-tv-linux.desktop" "$APPDIR/usr/share/applications/org.steamdeckconsoleapps.ANT1PlusTVLinux.desktop"
 mkdir -p "$APPDIR/usr/share/doc/ant1plus-tv-linux"
 cp "$ROOT/packaging/NOTICE.md" "$ROOT/packaging/tooling.json" "$APPDIR/usr/share/doc/ant1plus-tv-linux/"
 
@@ -133,7 +133,7 @@ staged=json.loads((appdir/'opt/ant1plus-tv/package-manifest.json').read_text())
 for key in ['credentialFree','bootstrapIncluded','containsAccountSession']: data[key]=staged[key]
 (appdir/'opt/ant1plus-tv/build-info.json').write_text(json.dumps(data,indent=2)+'\n')
 PY
-if command -v desktop-file-validate >/dev/null; then desktop-file-validate "$APPDIR/ant1plus-tv-linux.desktop"; fi
+if command -v desktop-file-validate >/dev/null; then desktop-file-validate "$APPDIR/org.steamdeckconsoleapps.ANT1PlusTVLinux.desktop"; fi
 mkdir -p "$WORK/tool"
 chmod 755 "$TOOL" "$RUNTIME"
 (cd "$WORK/tool" && "$TOOL" --appimage-extract >/dev/null)
