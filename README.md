@@ -18,9 +18,9 @@ The original, dynamically served ANT1+ television interface in an independent Li
 
 ## Current validation
 
-On 4 December 2026, the user completed the ordinary account-linking flow and confirmed picture and sound. Runtime observations recorded 1920×1080 video with no current HTML media error and advancing frame totals. The title and whether that item used encrypted playback were not recorded. This does not establish support for every title, live/VOD transition, DRM profile or resolution.
+On 4 December 2026, normal account linking and playback were tested successfully with picture and sound. Runtime observations recorded 1920×1080 video with no current HTML media error and advancing frame totals. The title and whether that item used encrypted playback were not recorded. This does not establish support for every title, live/VOD transition, DRM profile or resolution.
 
-The owned source passes **37 Node tests** and the resource check. Physical Steam Deck use, controller input, long viewing sessions, resume after restart and the complete catalog remain unverified. An AppImage preview is available for testing; physical Steam Deck compatibility remains unverified.
+The owned source passes **37 Node tests** and the resource check. An AppImage preview is available for testing. Physical Steam Deck use, controller input, long viewing sessions, resume after restart and the complete catalogue remain unverified.
 
 ## AppImage preview
 
