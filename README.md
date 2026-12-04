@@ -20,7 +20,13 @@ The original, dynamically served ANT1+ television interface in an independent Li
 
 On 4 December 2026, the user completed the ordinary account-linking flow and confirmed picture and sound. Runtime observations recorded 1920×1080 video with no current HTML media error and advancing frame totals. The title and whether that item used encrypted playback were not recorded. This does not establish support for every title, live/VOD transition, DRM profile or resolution.
 
-The owned source passes **27 Node tests** and the resource check. Physical Steam Deck use, controller input, long viewing sessions, resume after restart and the complete catalog remain unverified. No AppImage is published for this checkpoint.
+The owned source passes **37 Node tests** and the resource check. Physical Steam Deck use, controller input, long viewing sessions, resume after restart and the complete catalog remain unverified. An AppImage preview is available for testing; physical Steam Deck compatibility remains unverified.
+
+## AppImage preview
+
+[Download v0.1.0-preview.1](https://github.com/SteamDeckConsoleAPPS/ANT1Plus-TV-Linux/releases/tag/v0.1.0-preview.1) · [Steam Deck setup and troubleshooting](docs/STEAM-DECK.md)
+
+Make the file executable, run it once in Desktop Mode, then add it to Steam as a native Linux non-Steam game without Proton. The first playback-component setup may restart once. The image includes the runtime and creates its own local application profile; sign in with your own account.
 
 ## Run from source
 

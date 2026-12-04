@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ANT1+ TV Linux
+Comment=Original ANT1+ television interface for Linux
+Exec=ant1plus-tv-linux
+Icon=ant1plus-tv-linux
+Categories=AudioVideo;Video;TV;
+Terminal=false
+StartupWMClass=ant1plus-tv-linux

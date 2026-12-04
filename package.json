@@ -1,14 +1,15 @@
 {
   "name": "ant1plus-tv-linux",
-  "version": "0.0.2",
-  "description": "Independent Linux host for the original dynamically served ANT1+ TV interface",
+  "version": "0.1.0-preview.1",
+  "description": "Independent Linux and Steam Deck host for the original ANT1+ TV interface",
   "main": "src/host/main.cjs",
   "private": true,
   "license": "MIT",
   "scripts": {
     "start": "node scripts/run.cjs",
     "check": "node src/host/main.cjs --check",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs packaging/test/*.test.cjs",
+    "build:appimage": "bash packaging/build-appimage.sh"
   },
   "engines": {
     "node": ">=22.12"
